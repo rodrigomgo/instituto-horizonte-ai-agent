@@ -36,7 +36,7 @@ Para executar apenas a suíte automatizada, sem uma chave de API e sem chamadas 
 
 **Limites verificados:** na execução completa original dos dez cenários houve 5 aprovações e 5 falhas; reavaliações individuais levaram a um consolidado de 9 aprovações e 1 falha (T03). Não houve uma nova execução completa que demonstrasse 9/10 em um único lote. Veja [evidências](docs/evidencias_sdd/TSK-012.md).
 
-**Segurança:** não versione o arquivo `.env`, credenciais ou artefatos locais. Antes de publicar este projeto, revise o [checklist de publicação](docs/CHECKLIST_PUBLICACAO.md), a licença e o direito de redistribuir os dados acadêmicos. Esta preparação em branch privado **não autoriza** tornar público o repositório original, cujo histórico contém informações acadêmicas antigas.
+**Segurança e disponibilidade:** esta versão foi importada para um repositório independente, sem os commits acadêmicos anteriores. O arquivo `.env`, os índices, os bancos locais e os logs não são versionados. A utilização com LLM exige uma chave Groq própria. O repositório ainda está privado durante a [revisão final de publicação](docs/CHECKLIST_PUBLICACAO.md).
 
 ---
 
@@ -44,6 +44,20 @@ Para executar apenas a suíte automatizada, sem uma chave de API e sem chamadas 
 **Estado:** TSK-001 a TSK-013 concluídas; implementação, avaliação automatizada, evidências reais e documentação acadêmica finalizadas.
 
 Projeto acadêmico de IA aplicada: RAG sobre 12 documentos fictícios, consultas de protocolos SQLite, registro autorizado de solicitações, LangChain, LangGraph, Pydantic, observabilidade e testes de dez cenários oficiais.
+
+## Estado de validação (14/12/2026)
+
+A [execução automatizada no GitHub Actions](https://github.com/rodrigomgo/instituto-horizonte-ai-agent/actions/runs/49365023200) instalou o projeto em Python 3.12 e encerrou com **230 testes aprovados, 1 ignorado e 1 aviso de descontinuação de dependência**. Essa suíte usa modelos e integrações simulados; **não realiza chamadas à API da Groq**.
+
+As avaliações **reais** com LLM estão documentadas na [TSK-012](docs/evidencias_sdd/TSK-012.md): a execução completa original obteve 5/10 aprovações; reavaliações pontuais posteriores produziram um consolidado 9/10, sem nova execução completa nesse resultado. O caso T03 permaneceu pendente por uma abstenção do validador.
+
+### Três fluxos para demonstrar na entrevista
+
+1. **Consulta de normas:** “Qual é o prazo para emitir a declaração de matrícula?” — recuperação de fontes documentais com RAG.
+2. **Consulta de protocolo:** “Meu protocolo SOL-1001 já foi resolvido?” — leitura de estado persistido em SQLite.
+3. **Registro de solicitação:** “Abra uma solicitação de segunda via do certificado.” — coleta de dados, apresentação do resumo e gravação apenas quando o usuário enviar `CONFIRMAR` em uma nova mensagem.
+
+Esses fluxos exigem preparar o banco e o índice; as chamadas ao modelo dependem de uma chave Groq válida. As saídas podem variar conforme o provedor e os mecanismos de validação.
 
 ## Escopo implementado
 
