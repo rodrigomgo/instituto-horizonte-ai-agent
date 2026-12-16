@@ -26,7 +26,7 @@ Este documento registra as exigências **antes** de divulgar o repositório. Nã
 - [x] Testes executados no GitHub Actions em 14/12/2026: **230 passed, 1 skipped, 1 warning**; instalação em Python 3.12 bem-sucedida.
 - [ ] Rodar `python scripts/init_db.py` duas vezes (seed idempotente).
 - [ ] Rodar `python scripts/index_documents.py` duas vezes (índice idempotente).
-- [ ] Executar CLI com chave da Groq **própria** e validar RAG, consulta e confirmação da escrita.
+- [x] Execução real da CLI na máquina do responsável (16/12/2026): RAG com fonte ACAD-001, consulta SOL-1001, gravação após confirmação e consulta SOL-1002 com status `aberto`. Evidências informadas pelo responsável: [VALIDACAO_MANUAL_2026-12-16.md](evidencias_sdd/VALIDACAO_MANUAL_2026-12-16.md).
 - [ ] Verificar limites de cota/requisição e erros controlados.
 - [ ] Confirmar que a demonstração pública usa exclusivamente os dados fictícios autorizados.
 - [x] CI do repositório privado validada em 14/12/2026: GitHub Actions executou a suíte automatizada offline com sucesso no merge do PR #2.
@@ -34,7 +34,7 @@ Este documento registra as exigências **antes** de divulgar o repositório. Nã
 
 ## 4. Apresentação profissional
 
-- [ ] Capturar uma demonstração sem chave, ID pessoal nem dados internos.
+- [x] Registro textual de demonstração com dados fictícios, sem chave ou informações pessoais: [VALIDACAO_MANUAL_2026-12-16.md](evidencias_sdd/VALIDACAO_MANUAL_2026-12-16.md). Captura de vídeo ou tela permanece opcional.
 - [x] README e documentação em `docs/02_ARQUITETURA.md`, `docs/06_ADR.md` e `docs/evidencias_sdd/TSK-012.md` explicam arquitetura, decisões, limites e resultados históricos da avaliação.
 - [ ] Confirmar os links do README, ambiente e comandos em Windows e Linux.
-- [ ] Tornar público somente após concluir os itens anteriores.
+- [ ] Tornar público somente após concluir os itens críticos, incluindo scanner Gitleaks, revisão de achados e licença. Ainda não foi publicada a versão de portfólio.
