@@ -7,7 +7,7 @@ Este documento registra as exigências **antes** de divulgar o repositório. Nã
 - [x] Chave Groq anterior excluída/revogada pelo responsável, com nova credencial configurada no ambiente local (informado em 16/12/2026). O erro de autenticação HTTP 401 foi resolvido após corrigir a precedência de variáveis de ambiente do Windows.
 - [ ] Consultar Usage/Logs do **projeto Groq original** para identificar consumo suspeito, se houver registros disponíveis. O responsável não conseguiu localizar logs associados à chave antiga, já excluída; isso **não comprova ausência de uso indevido**.
 - [x] Revisão heurística dos 70 arquivos textuais da versão de portfólio e de seu histórico novo (dois commits iniciais), sem identificar chaves reais reconhecíveis ou a matrícula anteriormente removida (16/12/2026). **Limite:** revisão por padrões não equivale a um scanner especializado.
-- [ ] Executar um scanner especializado de segredos antes da mudança de visibilidade.
+- [x] Gitleaks 8.30.1 executado localmente pelo responsável em 16/12/2026: `gitleaks git --redact=100 --log-opts="--all" .`; **9 commits**, ~464,71 KB, **`no leaks found`**. Resultado informado via saída do terminal (sem log anexado). A varredura não substitui a revisão manual e pode não identificar todos os tipos de dados sensíveis.
 - [x] Confirmado que `.env`, logs, bancos, índices e artefatos locais não integram os 70 arquivos versionados. O `.gitignore` exclui esses caminhos.
 - [x] Verificada a ausência da matrícula acadêmica anteriormente presente no relatório e de padrões evidentes de identificação pessoal no snapshot (16/12/2026).
 - [x] Novo repositório independente `rodrigomgo/instituto-horizonte-ai-agent` criado com histórico novo; o repositório acadêmico original continua privado.
@@ -30,7 +30,7 @@ Este documento registra as exigências **antes** de divulgar o repositório. Nã
 - [ ] Verificar limites de cota/requisição e erros controlados.
 - [ ] Confirmar que a demonstração pública usa exclusivamente os dados fictícios autorizados.
 - [x] CI do repositório privado validada em 14/12/2026: GitHub Actions executou a suíte automatizada offline com sucesso no merge do PR #2.
-- [x] CI da cópia independente aprovada: [execução #49365023200](https://github.com/rodrigomgo/instituto-horizonte-ai-agent/actions/runs/49365023200), 14/12/2026. Revalidar após mudanças posteriores.
+- [x] CI da cópia independente aprovada: [execução #49365023200](https://github.com/rodrigomgo/instituto-horizonte-ai-agent/actions/runs/49365023200), 14/12/2026. Também aprovada em 16/12/2026 após documentação: [execução #49801799936](https://github.com/rodrigomgo/instituto-horizonte-ai-agent/actions/runs/49801799936).
 
 ## 4. Apresentação profissional
 
