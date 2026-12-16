@@ -14,8 +14,8 @@
 
 - [x] Chave Groq anterior excluída; nova chave testada em execução local (informado pelo responsável).
 - [x] Demonstração interativa real dos três fluxos, registrada em [evidência manual](evidencias_sdd/VALIDACAO_MANUAL_2026-12-16.md).
-- [ ] **Obrigatório:** verificação especializada de segredos no Git/histórico **deste repositório independente**.
-- [ ] Avaliar achados do scanner e revisar checklist de privacidade/licença antes de publicar.
+- [x] Gitleaks 8.30.1 executado pelo responsável em 16/12/2026 no histórico Git: **9 commits**, aproximadamente **464,71 KB**, `no leaks found`. A análise precedeu os commits de atualização documental, que devem ser incluídos em uma última verificação antes da publicação.
+- [ ] Revisar checklist de privacidade e definir a política de licença do código (não há `LICENSE` no repositório).
 - [ ] Opcional, recomendado: contagem direta de linhas SQLite para assegurar ausência de duplicações após confirmações repetidas.
 
 ### Executar Gitleaks localmente (Windows / PowerShell)
@@ -32,7 +32,7 @@ gitleaks git --redact=100 --log-opts="--all" .
 
 O comando `git` verifica o histórico Git; `--redact=100` evita imprimir os valores dos segredos nos resultados. Se o executável não for reconhecido após a instalação, abra um terminal novo.
 
-A ausência de achados não é garantia absoluta, mas permite finalizar a revisão profissional com mais segurança. **Não copie valores de segredos, linhas com tokens completos nem arquivos `.env` para chats ou issues.** Se o scanner encontrar resultados, compartilhe apenas caminhos, tipos de detecção, quantidades e status, sem valores secretos.
+A execução de 16/12/2026 não encontrou achados. Após sincronizar os novos commits de documentação, repetir o comando antes de alterar a visibilidade. Ausência de achados não é garantia absoluta, mas reduz um risco relevante. **Não copie valores de segredos, linhas com tokens completos nem arquivos `.env` para chats ou issues.** Se o scanner encontrar resultados, compartilhe apenas caminhos, tipos de detecção, quantidades e status, sem valores secretos.
 
 ## Teste funcional local (Windows / PowerShell)
 
