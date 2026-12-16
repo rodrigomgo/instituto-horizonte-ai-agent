@@ -4,7 +4,8 @@ Este documento registra as exigências **antes** de divulgar o repositório. Nã
 
 ## 1. Segredos e privacidade
 
-- [ ] Revogar/rotacionar qualquer chave Groq anteriormente compartilhada ou exposta (se houver).
+- [x] Chave Groq anterior excluída/revogada pelo responsável, com nova credencial configurada no ambiente local (informado em 16/12/2026). O erro de autenticação HTTP 401 foi resolvido após corrigir a precedência de variáveis de ambiente do Windows.
+- [ ] Consultar Usage/Logs do **projeto Groq original** para identificar consumo suspeito, se houver registros disponíveis. O responsável não conseguiu localizar logs associados à chave antiga, já excluída; isso **não comprova ausência de uso indevido**.
 - [x] Revisão heurística dos 70 arquivos textuais da versão de portfólio e de seu histórico novo (dois commits iniciais), sem identificar chaves reais reconhecíveis ou a matrícula anteriormente removida (16/12/2026). **Limite:** revisão por padrões não equivale a um scanner especializado.
 - [ ] Executar um scanner especializado de segredos antes da mudança de visibilidade.
 - [x] Confirmado que `.env`, logs, bancos, índices e artefatos locais não integram os 70 arquivos versionados. O `.gitignore` exclui esses caminhos.
