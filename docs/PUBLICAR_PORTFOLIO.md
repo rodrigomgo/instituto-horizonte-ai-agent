@@ -1,82 +1,51 @@
-# Publicar versão independente do Instituto Horizonte
+# Publicação do portfólio — Instituto Horizonte
 
-Este é um roteiro de **preparação**. Não transforme o repositório acadêmico original em público: o histórico antigo preserva identificadores acadêmicos que foram retirados apenas dos arquivos atuais.
+## Estado atual (16/12/2026)
 
-## Situação verificada em 14/12/2026
+- Repositório de portfólio: [instituto-horizonte-ai-agent](https://github.com/rodrigomgo/instituto-horizonte-ai-agent) (**privado**, aguardando verificações finais).
+- Repositório acadêmico original: **mantido privado** e separado.
+- Importação: 70 arquivos versionados foram copiados para um histórico Git novo, sem importar o histórico original.
+- Testes em GitHub Actions: [230 aprovados, 1 ignorado, 1 aviso](https://github.com/rodrigomgo/instituto-horizonte-ai-agent/actions/runs/49365023200).
+- Permissão para utilizar o material acadêmico do professor: confirmada pelo responsável pelo projeto.
+- Auditoria heurística: nenhum token real reconhecível ou identificador acadêmico anteriormente removido foi detectado no snapshot. **Isso não garante a inexistência de segredos.**
 
-- O professor autorizou o uso dos 12 documentos e dez cenários acadêmicos (confirmação informada pelo responsável pelo projeto).
-- O repositório original permanece privado.
-- CI no repositório original passou com testes automatizados sem API externa, após o PR #2.
-- A versão pública **ainda não foi validada nem publicada**.
+## Pendências antes da mudança para público
 
-## 1. Preparar uma cópia sem histórico antigo (PowerShell, Windows)
+1. **Revogar e substituir** quaisquer chaves Groq que tenham sido compartilhadas, expostas em commits ou incluídas em materiais acessíveis a outras pessoas, mesmo que já tenham sido removidas.
+2. Executar uma verificação de segredos com uma ferramenta especializada, como Gitleaks, no histórico **deste** repositório independente.
+3. Executar uma demonstração real de uso com uma chave Groq nova: recuperação de normas, consulta de protocolo e registro autorizado.
+4. Rever o [checklist de publicação](CHECKLIST_PUBLICACAO.md), inclusive dados pessoais, arquivos versionados e decisão sobre licença do código.
+5. Só então mudar a visibilidade deste repositório para **Public**, no GitHub. A alteração de visibilidade não foi realizada.
 
-> Substitua os dois caminhos pelos diretórios reais do seu computador. A pasta de destino deve ser nova e não conter outros arquivos.
+## Teste funcional local (Windows / PowerShell)
 
-```powershell
-$origem  = 'C:\SEU_CAMINHO\instituto-horizonte-agente'
-$destino = 'C:\SEU_CAMINHO\instituto-horizonte-ai-agent'
-$zip     = Join-Path $env:TEMP 'instituto-horizonte-portfolio.zip'
-
-# Sincronize a branch main e exporte somente os arquivos versionados atuais.
-git -C $origem switch main
-git -C $origem pull --ff-only
-git -C $origem archive --format=zip --output="$zip" HEAD
-
-# Extraia os arquivos sem copiar o diretório .git nem seu histórico.
-New-Item -ItemType Directory -Path $destino -ErrorAction Stop | Out-Null
-Expand-Archive -LiteralPath $zip -DestinationPath $destino
-Set-Location $destino
-
-# Prepare um repositório completamente independente.
-git init -b main
-git add .
-git diff --cached --stat
-```
-
-**Antes do commit:** revise o conteúdo de `git status --short` e a lista de arquivos; confirme que não existem `.env`, credenciais, logs reais, dados pessoais, índices locais nem arquivos de terceiros não autorizados. Recomenda-se varredura de segredos, por exemplo com gitleaks em `git` e arquivos. Não confie apenas em padrões de texto conhecidos.
+No computador de desenvolvimento, usando Python 3.12:
 
 ```powershell
-git status --short
-# Faça o commit somente depois da revisão e da validação.
-git commit -m "feat: publica agente academico demonstrativo"
-git log --oneline
-```
-
-O `git log --oneline` do diretório novo deverá mostrar somente o commit inicial (antes de novos commits seus). **Não** use `git clone` com histórico, importação automática do GitHub ou `git push --mirror` para o repositório público.
-
-## 2. Validar em ambiente limpo
-
-```powershell
+git clone https://github.com/rodrigomgo/instituto-horizonte-ai-agent.git
+cd instituto-horizonte-ai-agent
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 .\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider
-.\.venv\Scripts\python.exe scripts/init_db.py
-.\.venv\Scripts\python.exe scripts/index_documents.py
+Copy-Item .env.example .env
 ```
 
-Depois, crie seu arquivo local `.env` a partir de `.env.example`, insira uma chave Groq própria **válida e nunca versionada**, e execute `python -m instituto_horizonte --chat` no ambiente para verificar RAG, consulta de protocolos e escrita condicionada a confirmação.
-
-## 3. Criar e testar o repositório no GitHub
-
-1. Crie manualmente no GitHub um novo repositório **privado e vazio**, sugestão: `instituto-horizonte-ai-agent`, sem README ou .gitignore inicial.
-2. Do diretório independente, adicione o remote e publique a branch. Substitua USER pelo seu usuário GitHub.
+Preencha `.env` **apenas no seu computador**, em editor local, com sua própria `GROQ_API_KEY`. Nunca envie a chave por chat, e-mail nem commit.
 
 ```powershell
-git remote add origin https://github.com/USER/instituto-horizonte-ai-agent.git
-git push -u origin main
+.\.venv\Scripts\python.exe scripts/init_db.py
+.\.venv\Scripts\python.exe scripts/index_documents.py
+.\.venv\Scripts\python.exe -m instituto_horizonte --chat
 ```
 
-3. Confirme o sucesso do GitHub Actions no **novo** repositório.
-4. Verifique a lista de arquivos e o histórico recém-iniciado; confirme que os materiais publicados são fictícios e autorizados e que nenhuma chave está exposta.
-5. Só depois mude a visibilidade do novo repositório para **Public** nas configurações do GitHub.
+Confira, nesta ordem:
 
-O repositório original permanece privado, preservando o histórico de aprendizagem e as evidências da pós-graduação.
+- Pergunte o prazo de emissão da declaração de matrícula para acionar a busca nas normas.
+- Consulte o protocolo fictício `SOL-1001` para validar a Tool de leitura do SQLite.
+- Solicite a segunda via de certificado, informe os dados pedidos, confira o resumo e envie `CONFIRMAR` em **um novo turno**, para validar a escrita autorizada.
 
-## 4. Evidências para entrevista
+A saída real do LLM e a aprovação dos cenários podem variar; mantenha as limitações da [TSK-012](evidencias_sdd/TSK-012.md) visíveis. A suíte local com mocks não substitui essa demonstração.
 
-- README com instalação e fluxos de RAG, SQLite e confirmação de escrita;
-- Documento `docs/02_ARQUITETURA.md` e decisões `docs/06_ADR.md`;
-- Resultado da nova execução da suíte offline e da demonstração real;
-- Limitações históricas honestamente registradas na TSK-012 (o consolidado 9/10 veio de execuções separadas);
-- Explicação das decisões do projeto, inclusive onde o LLM é usado e onde prevalecem regras determinísticas.
+## Visibilidade no GitHub
+
+Com todas as verificações concluídas, use **Settings → General → Danger Zone → Change repository visibility → Make public**. Confirme a alteração só depois de revisar os arquivos, o histórico, a segurança e a licença.
