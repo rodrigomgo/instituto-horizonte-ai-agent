@@ -6,16 +6,33 @@
 - Repositório acadêmico original: **mantido privado** e separado.
 - Importação: 70 arquivos versionados foram copiados para um histórico Git novo, sem importar o histórico original.
 - Testes em GitHub Actions: [230 aprovados, 1 ignorado, 1 aviso](https://github.com/rodrigomgo/instituto-horizonte-ai-agent/actions/runs/49365023200).
+- Demonstração real dos três fluxos informada pelo responsável em 16/12/2026: [registro manual](evidencias_sdd/VALIDACAO_MANUAL_2026-12-16.md).
 - Permissão para utilizar o material acadêmico do professor: confirmada pelo responsável pelo projeto.
 - Auditoria heurística: nenhum token real reconhecível ou identificador acadêmico anteriormente removido foi detectado no snapshot. **Isso não garante a inexistência de segredos.**
 
 ## Pendências antes da mudança para público
 
-1. **Revogar e substituir** quaisquer chaves Groq que tenham sido compartilhadas, expostas em commits ou incluídas em materiais acessíveis a outras pessoas, mesmo que já tenham sido removidas.
-2. Executar uma verificação de segredos com uma ferramenta especializada, como Gitleaks, no histórico **deste** repositório independente.
-3. Executar uma demonstração real de uso com uma chave Groq nova: recuperação de normas, consulta de protocolo e registro autorizado.
-4. Rever o [checklist de publicação](CHECKLIST_PUBLICACAO.md), inclusive dados pessoais, arquivos versionados e decisão sobre licença do código.
-5. Só então mudar a visibilidade deste repositório para **Public**, no GitHub. A alteração de visibilidade não foi realizada.
+- [x] Chave Groq anterior excluída; nova chave testada em execução local (informado pelo responsável).
+- [x] Demonstração interativa real dos três fluxos, registrada em [evidência manual](evidencias_sdd/VALIDACAO_MANUAL_2026-12-16.md).
+- [ ] **Obrigatório:** verificação especializada de segredos no Git/histórico **deste repositório independente**.
+- [ ] Avaliar achados do scanner e revisar checklist de privacidade/licença antes de publicar.
+- [ ] Opcional, recomendado: contagem direta de linhas SQLite para assegurar ausência de duplicações após confirmações repetidas.
+
+### Executar Gitleaks localmente (Windows / PowerShell)
+
+Utilize somente a pasta **`instituto-horizonte-ai-agent`**, não o repositório acadêmico antigo. No PowerShell:
+
+```powershell
+winget install --id Gitleaks.Gitleaks --exact
+gitleaks version
+cd C:\RMGOSistemas\instituto-horizonte-ai-agent
+git fetch origin
+gitleaks git --redact=100 --log-opts="--all" .
+```
+
+O comando `git` verifica o histórico Git; `--redact=100` evita imprimir os valores dos segredos nos resultados. Se o executável não for reconhecido após a instalação, abra um terminal novo.
+
+A ausência de achados não é garantia absoluta, mas permite finalizar a revisão profissional com mais segurança. **Não copie valores de segredos, linhas com tokens completos nem arquivos `.env` para chats ou issues.** Se o scanner encontrar resultados, compartilhe apenas caminhos, tipos de detecção, quantidades e status, sem valores secretos.
 
 ## Teste funcional local (Windows / PowerShell)
 
